@@ -73,7 +73,19 @@ go install -v github.com/projectdiscovery/tlsx/cmd/tlsx@latest
 # Dnsx
 go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
 ```
+## Output Files
 
+### Org IP Fetcher
+- `all_ips.txt` — Default output file.
+- Custom output can be specified using `-f`.
+
+### Scope Checker
+- `clean_inscope_ips.txt` — Matching IP addresses.
+- `hidden_subdomains.txt` — Additional matching hostnames.
+
+Note: Scope Checker writes these files in the current
+working directory. Existing files with the same names
+may be overwritten.
 
 
 The toolkit uses ASN/CIDR discovery, TLS certificate data,
@@ -83,6 +95,7 @@ associated with a supplied organization or domain.
 Note: Results are candidates for further scope verification.
 Always validate assets against the official authorized
 scope before conducting security testing.
+
 
 ---
 *Happy Hunting! 🐛*
