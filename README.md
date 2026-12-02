@@ -1,6 +1,4 @@
-# Web-Recon Toolkit 🛠️.
-
-Welcome to the **Recon-Toolkit**, a collection of powerful bash scripts designed to automate and streamline your bug bounty and penetration testing reconnaissance workflows.
+# AsnSweep — ASN Discovery & Scope Correlation Toolkit
 
 This repository currently contains two main scripts:
 1. **Org IP Fetcher** (`asn_to_ips.sh`)
@@ -76,6 +74,15 @@ go install -v github.com/projectdiscovery/tlsx/cmd/tlsx@latest
 go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
 ```
 
+
+
+The toolkit uses ASN/CIDR discovery, TLS certificate data,
+and reverse DNS records to identify candidate assets
+associated with a supplied organization or domain.
+
+Note: Results are candidates for further scope verification.
+Always validate assets against the official authorized
+scope before conducting security testing.
 
 ---
 *Happy Hunting! 🐛*
