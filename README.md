@@ -1,4 +1,4 @@
-# Web-Recon Toolkit 🛠️
+# Web-Recon Toolkit 🛠️.
 
 Welcome to the **Recon-Toolkit**, a collection of powerful bash scripts designed to automate and streamline your bug bounty and penetration testing reconnaissance workflows.
 
