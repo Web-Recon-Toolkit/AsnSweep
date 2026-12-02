@@ -1,4 +1,5 @@
 #!/bin/bash
+set -o pipefail
 
 # ================================
 # Color Variables
@@ -52,6 +53,14 @@ if [ -z "$ORG_NAME" ]; then
     exit 1
 fi
 
+for tool in amass metabigor mapcidr; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo -e "${R}[-] Missing dependency: $tool${NC}"
+        echo -e "${Y}[i] Install the missing tool using the README instructions.${NC}"
+        exit 1
+    fi
+done
+
 # Showing target info in colors
 echo -e "${G}[+] Target Organization :${NC} ${C}$ORG_NAME${NC}"
 echo -e "${G}[+] Output File         :${NC} ${C}$OUTPUT_FILE${NC}"
@@ -74,7 +83,11 @@ fi
 echo -e "${Y}[*] Parsing through mapcidr...${NC}"
 
 # Run mapcidr on the temporary file and save final sorted output
-mapcidr -cl "$TEMP_FILE" -silent | sort -u -o "$OUTPUT_FILE"
+if ! mapcidr -cl "$TEMP_FILE" -silent | sort -u > "$OUTPUT_FILE"; then
+    echo -e "${R}[-] Error: Failed to process IP ranges with mapcidr.${NC}"
+    rm -f "$TEMP_FILE"
+    exit 1
+fi
 
 # Clean up temporary file
 rm -f "$TEMP_FILE"
